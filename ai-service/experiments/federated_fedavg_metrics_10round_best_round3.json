@@ -1,0 +1,1346 @@
+{
+  "experiment": "federated_fedavg_roberta_lora",
+  "dataset": "Dreaddit (5 Natural Non-IID Domain Clients)",
+  "base_model": "FacebookAI/roberta-base",
+  "aggregation_algorithm": "FedAvg (Sample-Weighted Parameter Averaging on Trainable LoRA + Classifier)",
+  "device": "CPU",
+  "total_runtime_seconds": 17018.85,
+  "hyperparameters": {
+    "seed": 42,
+    "num_clients": 5,
+    "num_rounds": 10,
+    "local_epochs": 1,
+    "batch_size": 2,
+    "max_length": 256,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "lora_target_modules": [
+      "query",
+      "key",
+      "value"
+    ],
+    "bfloat16": false
+  },
+  "communication_efficiency": {
+    "shared_tensors_per_round": 76,
+    "shared_parameters_per_round": 1034498,
+    "upload_size_per_client_mb": 3.9463,
+    "total_upload_all_rounds_mb": 197.315
+  },
+  "best_round": 3,
+  "rounds_history": [
+    {
+      "round": 1,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.6899,
+          "local_val_accuracy": 0.5745,
+          "local_val_f1": 0.7297,
+          "train_seconds": 385.68
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.6633,
+          "local_val_accuracy": 0.7232,
+          "local_val_f1": 0.8394,
+          "train_seconds": 375.61
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.6654,
+          "local_val_accuracy": 0.5392,
+          "local_val_f1": 0.0,
+          "train_seconds": 289.84
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.6993,
+          "local_val_accuracy": 0.797,
+          "local_val_f1": 0.8029,
+          "train_seconds": 325.5
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.6866,
+          "local_val_accuracy": 0.5593,
+          "local_val_f1": 0.0,
+          "train_seconds": 265.41
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.6773,
+        "accuracy": 0.6333,
+        "precision": 0.9735,
+        "recall": 0.3526,
+        "f1": 0.5176,
+        "confusion_matrix": [
+          [
+            244,
+            3
+          ],
+          [
+            202,
+            110
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.682,
+          "accuracy": 0.5745,
+          "precision": 0.9375,
+          "recall": 0.2778,
+          "f1": 0.4286
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.6841,
+          "accuracy": 0.5446,
+          "precision": 0.9688,
+          "recall": 0.3827,
+          "f1": 0.5487
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.6698,
+          "accuracy": 0.6765,
+          "precision": 1.0,
+          "recall": 0.2979,
+          "f1": 0.459
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.6763,
+          "accuracy": 0.7068,
+          "precision": 0.9756,
+          "recall": 0.5128,
+          "f1": 0.6723
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.6748,
+          "accuracy": 0.6441,
+          "precision": 1.0,
+          "recall": 0.1923,
+          "f1": 0.3226
+        }
+      },
+      "round_seconds": 1945.57
+    },
+    {
+      "round": 2,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.6572,
+          "local_val_accuracy": 0.6489,
+          "local_val_f1": 0.766,
+          "train_seconds": 330.92
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.5846,
+          "local_val_accuracy": 0.7679,
+          "local_val_f1": 0.8617,
+          "train_seconds": 331.02
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.623,
+          "local_val_accuracy": 0.8333,
+          "local_val_f1": 0.8172,
+          "train_seconds": 341.61
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.6371,
+          "local_val_accuracy": 0.7293,
+          "local_val_f1": 0.8105,
+          "train_seconds": 330.23
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.6664,
+          "local_val_accuracy": 0.7797,
+          "local_val_f1": 0.7797,
+          "train_seconds": 323.26
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.5643,
+        "accuracy": 0.7657,
+        "precision": 0.7191,
+        "recall": 0.9519,
+        "f1": 0.8193,
+        "confusion_matrix": [
+          [
+            131,
+            116
+          ],
+          [
+            15,
+            297
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5895,
+          "accuracy": 0.7447,
+          "precision": 0.6974,
+          "recall": 0.9815,
+          "f1": 0.8154
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.521,
+          "accuracy": 0.8036,
+          "precision": 0.7864,
+          "recall": 1.0,
+          "f1": 0.8804
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.5675,
+          "accuracy": 0.8039,
+          "precision": 0.7368,
+          "recall": 0.8936,
+          "f1": 0.8077
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.5459,
+          "accuracy": 0.7444,
+          "precision": 0.7075,
+          "recall": 0.9615,
+          "f1": 0.8152
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.6034,
+          "accuracy": 0.7373,
+          "precision": 0.6479,
+          "recall": 0.8846,
+          "f1": 0.748
+        }
+      },
+      "round_seconds": 1946.62
+    },
+    {
+      "round": 3,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.5039,
+          "local_val_accuracy": 0.7979,
+          "local_val_f1": 0.8376,
+          "train_seconds": 312.95
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.4683,
+          "local_val_accuracy": 0.8125,
+          "local_val_f1": 0.8827,
+          "train_seconds": 303.58
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.4481,
+          "local_val_accuracy": 0.8431,
+          "local_val_f1": 0.8261,
+          "train_seconds": 313.85
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.5054,
+          "local_val_accuracy": 0.7669,
+          "local_val_f1": 0.777,
+          "train_seconds": 305.49
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.5446,
+          "local_val_accuracy": 0.7881,
+          "local_val_f1": 0.7863,
+          "train_seconds": 297.34
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3956,
+        "accuracy": 0.8301,
+        "precision": 0.8127,
+        "recall": 0.9038,
+        "f1": 0.8558,
+        "confusion_matrix": [
+          [
+            182,
+            65
+          ],
+          [
+            30,
+            282
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.4777,
+          "accuracy": 0.8085,
+          "precision": 0.7647,
+          "recall": 0.963,
+          "f1": 0.8525
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3707,
+          "accuracy": 0.8482,
+          "precision": 0.8556,
+          "recall": 0.9506,
+          "f1": 0.9006
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.3444,
+          "accuracy": 0.8333,
+          "precision": 0.8571,
+          "recall": 0.766,
+          "f1": 0.809
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3808,
+          "accuracy": 0.8195,
+          "precision": 0.814,
+          "recall": 0.8974,
+          "f1": 0.8537
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.4146,
+          "accuracy": 0.839,
+          "precision": 0.7705,
+          "recall": 0.9038,
+          "f1": 0.8319
+        }
+      },
+      "round_seconds": 1804.15
+    },
+    {
+      "round": 4,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.4692,
+          "local_val_accuracy": 0.766,
+          "local_val_f1": 0.8136,
+          "train_seconds": 299.26
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.3252,
+          "local_val_accuracy": 0.8214,
+          "local_val_f1": 0.8876,
+          "train_seconds": 303.24
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3599,
+          "local_val_accuracy": 0.7451,
+          "local_val_f1": 0.6176,
+          "train_seconds": 314.25
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.4387,
+          "local_val_accuracy": 0.7744,
+          "local_val_f1": 0.8352,
+          "train_seconds": 302.15
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4703,
+          "local_val_accuracy": 0.839,
+          "local_val_f1": 0.819,
+          "train_seconds": 296.02
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3888,
+        "accuracy": 0.8265,
+        "precision": 0.8209,
+        "recall": 0.8814,
+        "f1": 0.8501,
+        "confusion_matrix": [
+          [
+            187,
+            60
+          ],
+          [
+            37,
+            275
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5012,
+          "accuracy": 0.7979,
+          "precision": 0.7612,
+          "recall": 0.9444,
+          "f1": 0.843
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3713,
+          "accuracy": 0.8304,
+          "precision": 0.8523,
+          "recall": 0.9259,
+          "f1": 0.8876
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.3219,
+          "accuracy": 0.8333,
+          "precision": 0.8571,
+          "recall": 0.766,
+          "f1": 0.809
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3607,
+          "accuracy": 0.8195,
+          "precision": 0.8375,
+          "recall": 0.859,
+          "f1": 0.8481
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.4053,
+          "accuracy": 0.8475,
+          "precision": 0.7931,
+          "recall": 0.8846,
+          "f1": 0.8364
+        }
+      },
+      "round_seconds": 1782.15
+    },
+    {
+      "round": 5,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.4009,
+          "local_val_accuracy": 0.766,
+          "local_val_f1": 0.8167,
+          "train_seconds": 303.33
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.3518,
+          "local_val_accuracy": 0.8214,
+          "local_val_f1": 0.8824,
+          "train_seconds": 306.0
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3904,
+          "local_val_accuracy": 0.8529,
+          "local_val_f1": 0.8315,
+          "train_seconds": 307.21
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.3932,
+          "local_val_accuracy": 0.7895,
+          "local_val_f1": 0.8228,
+          "train_seconds": 305.51
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4903,
+          "local_val_accuracy": 0.8729,
+          "local_val_f1": 0.8598,
+          "train_seconds": 296.26
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.4065,
+        "accuracy": 0.8211,
+        "precision": 0.7994,
+        "recall": 0.9071,
+        "f1": 0.8498,
+        "confusion_matrix": [
+          [
+            176,
+            71
+          ],
+          [
+            29,
+            283
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5635,
+          "accuracy": 0.7872,
+          "precision": 0.7576,
+          "recall": 0.9259,
+          "f1": 0.8333
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3929,
+          "accuracy": 0.8304,
+          "precision": 0.8444,
+          "recall": 0.9383,
+          "f1": 0.8889
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.3073,
+          "accuracy": 0.8333,
+          "precision": 0.8,
+          "recall": 0.8511,
+          "f1": 0.8247
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3571,
+          "accuracy": 0.812,
+          "precision": 0.8046,
+          "recall": 0.8974,
+          "f1": 0.8485
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.4356,
+          "accuracy": 0.839,
+          "precision": 0.7705,
+          "recall": 0.9038,
+          "f1": 0.8319
+        }
+      },
+      "round_seconds": 1784.04
+    },
+    {
+      "round": 6,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.4755,
+          "local_val_accuracy": 0.7766,
+          "local_val_f1": 0.8174,
+          "train_seconds": 306.0
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.2985,
+          "local_val_accuracy": 0.8482,
+          "local_val_f1": 0.8994,
+          "train_seconds": 298.65
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3482,
+          "local_val_accuracy": 0.8824,
+          "local_val_f1": 0.8571,
+          "train_seconds": 311.47
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.3811,
+          "local_val_accuracy": 0.8496,
+          "local_val_f1": 0.875,
+          "train_seconds": 306.72
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4858,
+          "local_val_accuracy": 0.839,
+          "local_val_f1": 0.8288,
+          "train_seconds": 290.66
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3658,
+        "accuracy": 0.8283,
+        "precision": 0.8354,
+        "recall": 0.8622,
+        "f1": 0.8486,
+        "confusion_matrix": [
+          [
+            194,
+            53
+          ],
+          [
+            43,
+            269
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.4889,
+          "accuracy": 0.766,
+          "precision": 0.75,
+          "recall": 0.8889,
+          "f1": 0.8136
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3594,
+          "accuracy": 0.8125,
+          "precision": 0.8488,
+          "recall": 0.9012,
+          "f1": 0.8743
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.2965,
+          "accuracy": 0.8725,
+          "precision": 0.925,
+          "recall": 0.7872,
+          "f1": 0.8506
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3267,
+          "accuracy": 0.8271,
+          "precision": 0.8667,
+          "recall": 0.8333,
+          "f1": 0.8497
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.3776,
+          "accuracy": 0.8559,
+          "precision": 0.807,
+          "recall": 0.8846,
+          "f1": 0.844
+        }
+      },
+      "round_seconds": 1780.16
+    },
+    {
+      "round": 7,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.3894,
+          "local_val_accuracy": 0.7872,
+          "local_val_f1": 0.8305,
+          "train_seconds": 304.76
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.3133,
+          "local_val_accuracy": 0.8214,
+          "local_val_f1": 0.8901,
+          "train_seconds": 301.01
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.358,
+          "local_val_accuracy": 0.8627,
+          "local_val_f1": 0.8333,
+          "train_seconds": 302.6
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.3506,
+          "local_val_accuracy": 0.797,
+          "local_val_f1": 0.8112,
+          "train_seconds": 225.26
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4415,
+          "local_val_accuracy": 0.8136,
+          "local_val_f1": 0.8103,
+          "train_seconds": 222.13
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3802,
+        "accuracy": 0.8247,
+        "precision": 0.8075,
+        "recall": 0.9006,
+        "f1": 0.8515,
+        "confusion_matrix": [
+          [
+            180,
+            67
+          ],
+          [
+            31,
+            281
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5383,
+          "accuracy": 0.7766,
+          "precision": 0.7538,
+          "recall": 0.9074,
+          "f1": 0.8235
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3766,
+          "accuracy": 0.8036,
+          "precision": 0.8242,
+          "recall": 0.9259,
+          "f1": 0.8721
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.2828,
+          "accuracy": 0.8431,
+          "precision": 0.8163,
+          "recall": 0.8511,
+          "f1": 0.8333
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3228,
+          "accuracy": 0.8346,
+          "precision": 0.8333,
+          "recall": 0.8974,
+          "f1": 0.8642
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.4063,
+          "accuracy": 0.8559,
+          "precision": 0.7966,
+          "recall": 0.9038,
+          "f1": 0.8468
+        }
+      },
+      "round_seconds": 1570.06
+    },
+    {
+      "round": 8,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.3645,
+          "local_val_accuracy": 0.766,
+          "local_val_f1": 0.8103,
+          "train_seconds": 228.64
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.2921,
+          "local_val_accuracy": 0.8214,
+          "local_val_f1": 0.8876,
+          "train_seconds": 227.42
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3049,
+          "local_val_accuracy": 0.8725,
+          "local_val_f1": 0.8571,
+          "train_seconds": 232.53
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.3678,
+          "local_val_accuracy": 0.8647,
+          "local_val_f1": 0.8831,
+          "train_seconds": 223.48
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4225,
+          "local_val_accuracy": 0.8729,
+          "local_val_f1": 0.8598,
+          "train_seconds": 222.06
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3739,
+        "accuracy": 0.8229,
+        "precision": 0.8105,
+        "recall": 0.891,
+        "f1": 0.8489,
+        "confusion_matrix": [
+          [
+            182,
+            65
+          ],
+          [
+            34,
+            278
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5323,
+          "accuracy": 0.7766,
+          "precision": 0.7538,
+          "recall": 0.9074,
+          "f1": 0.8235
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3771,
+          "accuracy": 0.7946,
+          "precision": 0.8222,
+          "recall": 0.9136,
+          "f1": 0.8655
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.281,
+          "accuracy": 0.8333,
+          "precision": 0.8125,
+          "recall": 0.8298,
+          "f1": 0.8211
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3138,
+          "accuracy": 0.8421,
+          "precision": 0.8519,
+          "recall": 0.8846,
+          "f1": 0.8679
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.3929,
+          "accuracy": 0.8559,
+          "precision": 0.7966,
+          "recall": 0.9038,
+          "f1": 0.8468
+        }
+      },
+      "round_seconds": 1348.5
+    },
+    {
+      "round": 9,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.3504,
+          "local_val_accuracy": 0.734,
+          "local_val_f1": 0.7619,
+          "train_seconds": 220.79
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.2694,
+          "local_val_accuracy": 0.8036,
+          "local_val_f1": 0.8706,
+          "train_seconds": 227.47
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3202,
+          "local_val_accuracy": 0.8725,
+          "local_val_f1": 0.8395,
+          "train_seconds": 232.09
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.374,
+          "local_val_accuracy": 0.8346,
+          "local_val_f1": 0.8514,
+          "train_seconds": 228.64
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4555,
+          "local_val_accuracy": 0.8305,
+          "local_val_f1": 0.8039,
+          "train_seconds": 220.71
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.3693,
+        "accuracy": 0.8372,
+        "precision": 0.853,
+        "recall": 0.8558,
+        "f1": 0.8544,
+        "confusion_matrix": [
+          [
+            201,
+            46
+          ],
+          [
+            45,
+            267
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5156,
+          "accuracy": 0.7553,
+          "precision": 0.7627,
+          "recall": 0.8333,
+          "f1": 0.7965
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.3697,
+          "accuracy": 0.8304,
+          "precision": 0.869,
+          "recall": 0.9012,
+          "f1": 0.8848
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.282,
+          "accuracy": 0.8824,
+          "precision": 0.907,
+          "recall": 0.8298,
+          "f1": 0.8667
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3333,
+          "accuracy": 0.8496,
+          "precision": 0.9028,
+          "recall": 0.8333,
+          "f1": 0.8667
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.3687,
+          "accuracy": 0.8559,
+          "precision": 0.8182,
+          "recall": 0.8654,
+          "f1": 0.8411
+        }
+      },
+      "round_seconds": 1340.0
+    },
+    {
+      "round": 10,
+      "aggregation_weights": {
+        "client_1": 0.2024,
+        "client_2": 0.1997,
+        "client_3": 0.2081,
+        "client_4": 0.1975,
+        "client_5": 0.1922
+      },
+      "clients": [
+        {
+          "client_id": "client_1",
+          "domain": "abuse",
+          "num_train_samples": 457,
+          "local_train_loss": 0.3543,
+          "local_val_accuracy": 0.7766,
+          "local_val_f1": 0.8235,
+          "train_seconds": 226.14
+        },
+        {
+          "client_id": "client_2",
+          "domain": "anxiety",
+          "num_train_samples": 451,
+          "local_train_loss": 0.2653,
+          "local_val_accuracy": 0.8125,
+          "local_val_f1": 0.8827,
+          "train_seconds": 222.06
+        },
+        {
+          "client_id": "client_3",
+          "domain": "financial",
+          "num_train_samples": 470,
+          "local_train_loss": 0.3115,
+          "local_val_accuracy": 0.8235,
+          "local_val_f1": 0.8302,
+          "train_seconds": 233.8
+        },
+        {
+          "client_id": "client_4",
+          "domain": "ptsd",
+          "num_train_samples": 446,
+          "local_train_loss": 0.3466,
+          "local_val_accuracy": 0.8195,
+          "local_val_f1": 0.8442,
+          "train_seconds": 228.12
+        },
+        {
+          "client_id": "client_5",
+          "domain": "social",
+          "num_train_samples": 434,
+          "local_train_loss": 0.4267,
+          "local_val_accuracy": 0.8644,
+          "local_val_f1": 0.8367,
+          "train_seconds": 221.83
+        }
+      ],
+      "global_val_metrics": {
+        "loss": 0.4071,
+        "accuracy": 0.8229,
+        "precision": 0.7967,
+        "recall": 0.9167,
+        "f1": 0.8525,
+        "confusion_matrix": [
+          [
+            174,
+            73
+          ],
+          [
+            26,
+            286
+          ]
+        ]
+      },
+      "global_model_on_clients_val": {
+        "client_1": {
+          "domain": "abuse",
+          "loss": 0.5924,
+          "accuracy": 0.766,
+          "precision": 0.7424,
+          "recall": 0.9074,
+          "f1": 0.8167
+        },
+        "client_2": {
+          "domain": "anxiety",
+          "loss": 0.4257,
+          "accuracy": 0.8125,
+          "precision": 0.8191,
+          "recall": 0.9506,
+          "f1": 0.88
+        },
+        "client_3": {
+          "domain": "financial",
+          "loss": 0.2855,
+          "accuracy": 0.8235,
+          "precision": 0.7843,
+          "recall": 0.8511,
+          "f1": 0.8163
+        },
+        "client_4": {
+          "domain": "ptsd",
+          "loss": 0.3196,
+          "accuracy": 0.8496,
+          "precision": 0.8372,
+          "recall": 0.9231,
+          "f1": 0.878
+        },
+        "client_5": {
+          "domain": "social",
+          "loss": 0.4455,
+          "accuracy": 0.8475,
+          "precision": 0.7742,
+          "recall": 0.9231,
+          "f1": 0.8421
+        }
+      },
+      "round_seconds": 1339.71
+    }
+  ],
+  "final_global_val_metrics": {
+    "loss": 0.3956,
+    "accuracy": 0.8301,
+    "precision": 0.8127,
+    "recall": 0.9038,
+    "f1": 0.8558,
+    "confusion_matrix": [
+      [
+        182,
+        65
+      ],
+      [
+        30,
+        282
+      ]
+    ]
+  },
+  "final_global_test_metrics": {
+    "loss": 0.4518,
+    "accuracy": 0.7874,
+    "precision": 0.7553,
+    "recall": 0.8699,
+    "f1": 0.8086,
+    "confusion_matrix": [
+      [
+        242,
+        104
+      ],
+      [
+        48,
+        321
+      ]
+    ]
+  },
+  "per_client_test_metrics": {
+    "client_1": {
+      "domain": "abuse",
+      "num_samples": 142,
+      "loss": 0.4784,
+      "accuracy": 0.7817,
+      "precision": 0.7423,
+      "recall": 0.9231,
+      "f1": 0.8229,
+      "confusion_matrix": [
+        [
+          39,
+          25
+        ],
+        [
+          6,
+          72
+        ]
+      ]
+    },
+    "client_2": {
+      "domain": "anxiety",
+      "num_samples": 161,
+      "loss": 0.3614,
+      "accuracy": 0.8261,
+      "precision": 0.8131,
+      "recall": 0.9158,
+      "f1": 0.8614,
+      "confusion_matrix": [
+        [
+          46,
+          20
+        ],
+        [
+          8,
+          87
+        ]
+      ]
+    },
+    "client_3": {
+      "domain": "financial",
+      "num_samples": 143,
+      "loss": 0.3772,
+      "accuracy": 0.8252,
+      "precision": 0.7544,
+      "recall": 0.7963,
+      "f1": 0.7748,
+      "confusion_matrix": [
+        [
+          75,
+          14
+        ],
+        [
+          11,
+          43
+        ]
+      ]
+    },
+    "client_4": {
+      "domain": "ptsd",
+      "num_samples": 127,
+      "loss": 0.405,
+      "accuracy": 0.7953,
+      "precision": 0.8043,
+      "recall": 0.9024,
+      "f1": 0.8506,
+      "confusion_matrix": [
+        [
+          27,
+          18
+        ],
+        [
+          8,
+          74
+        ]
+      ]
+    },
+    "client_5": {
+      "domain": "social",
+      "num_samples": 142,
+      "loss": 0.6445,
+      "accuracy": 0.7042,
+      "precision": 0.625,
+      "recall": 0.75,
+      "f1": 0.6818,
+      "confusion_matrix": [
+        [
+          55,
+          27
+        ],
+        [
+          15,
+          45
+        ]
+      ]
+    }
+  },
+  "mean_client_test_metrics": {
+    "accuracy": 0.7865,
+    "f1": 0.7983
+  },
+  "saved_artifacts": {
+    "model_dir": "C:\\Users\\dines\\Downloads\\MentalHealthFL-MERN-main\\MentalHealthFL-MERN-main\\ai-service\\models\\federated_global_lora",
+    "val_predictions_csv": "C:\\Users\\dines\\Downloads\\MentalHealthFL-MERN-main\\MentalHealthFL-MERN-main\\ai-service\\experiments\\federated_global_val_predictions.csv",
+    "test_predictions_csv": "C:\\Users\\dines\\Downloads\\MentalHealthFL-MERN-main\\MentalHealthFL-MERN-main\\ai-service\\experiments\\federated_global_test_predictions.csv"
+  }
+}

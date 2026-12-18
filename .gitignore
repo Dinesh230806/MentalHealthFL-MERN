@@ -1,0 +1,53 @@
+# Node / React / Express dependencies & builds
+node_modules/
+backend/node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+
+# Python virtual environment & caches (CRITICAL: prevents uploading multi-GB PyTorch/CUDA)
+ai-service/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment secrets & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Additional Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dataset files (download using research scripts)
+ai-service/data/
+ai-service/data_backup/
+
+# Generated experiment predictions and logs
+ai-service/experiments/*predictions*.csv
+ai-service/experiments/*.log
+
+# Temporary source backups
+*.backup
+*.translation-backup
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+ai-service/.dockerignore.txt
+ai-service/Dockerfile.txt
+ai-service/compare_fedavg.txt
+
+# Temporary experiment backups and intermediate files
+ai-service/experiments/*backup*.json
+ai-service/experiments/*.tmp
+ai-service/experiments/evaluation_summary_before_*.json
+src/App_before_workflow_update.jsx
